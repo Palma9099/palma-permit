@@ -228,7 +228,7 @@ function jsonLd(loc, L) {
   const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: L.breadcrumbHome[0], item: L.breadcrumbHome[1] },
     { '@type': 'ListItem', position: 2, name: L.breadcrumbAreas[0], item: L.breadcrumbAreas[1] },
-    { '@type': 'ListItem', position: 3, name: `${loc.cityName}, FL` },
+    { '@type': 'ListItem', position: 3, name: `${loc.cityName}, FL`, item: url },
   ] };
   return JSON.stringify([lb, faq, bc]);
 }
@@ -241,9 +241,54 @@ function otherLinks(all, current, L, max = 9) {
     .map((l) => `<a href="${L.code === 'es' ? '/es' : ''}/locations/${l.slug}">${L.otherLinkText(l)}</a>`).join('');
 }
 
+function nearbyLocations(all, current, max = 5) {
+  const others = all.filter((l) => l.slug !== current.slug);
+  const same = others.filter((l) => l.region === current.region);
+  const rest = others.filter((l) => l.region !== current.region);
+  return [...same, ...rest].slice(0, max);
+}
+
+function locHref(L, slug) {
+  return `${L.code === 'es' ? '/es' : ''}/locations/${slug}`;
+}
+
+function joinLinks(items) {
+  if (!items.length) return '';
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+}
+
+function locationCrumb(loc, L) {
+  const es = L.code === 'es';
+  const home = es ? '/es' : '/';
+  const areas = es ? '/es/locations' : '/locations';
+  return es
+    ? `<a href="${home}">Inicio</a> / <a href="${areas}">Áreas de servicio</a> / <span>${esc(loc.cityName)}, FL</span>`
+    : `<a href="${home}">Home</a> / <a href="${areas}">Service areas</a> / <span>${esc(loc.cityName)}, FL</span>`;
+}
+
+function locationInCopy(loc, all, L) {
+  const es = L.code === 'es';
+  const nearby = nearbyLocations(all, loc).map((l) =>
+    `<a href="${locHref(L, l.slug)}">${es ? 'permisos y cumplimiento en' : 'building permits and compliance in'} ${esc(l.cityName)}, ${esc(l.countyName)}</a>`
+  );
+  const viol = VIOLATIONS.map((v) =>
+    `<a href="${L.code === 'es' ? '/es' : ''}/violations/${loc.slug}/${v.slug}">${esc(v[L.code].label)} ${es ? 'en' : 'in'} ${esc(loc.cityName)}</a>`
+  );
+  if (es) {
+    return `<p class="lead2 incopy">En ${esc(loc.cityName)} y ${esc(loc.countyName)}, Palma coordina <a href="${L.svcHref.permit}">permisos de construcción y trámites en Florida</a>, <a href="${L.svcHref.code}">resolución de violaciones de código</a>, <a href="${L.svcHref.dwg}">planos de permiso e ingeniería</a> e <a href="${L.svcHref.insp}">inspecciones y aprobación final</a>. Los casos locales más comunes incluyen ${joinLinks(viol).replace(/ and /g, ' y ')}. También cubrimos mercados cercanos como ${joinLinks(nearby).replace(/ and /g, ' y ')}.</p>`;
+  }
+  return `<p class="lead2 incopy">For properties in ${esc(loc.cityName)} and ${esc(loc.countyName)}, Palma coordinates <a href="${L.svcHref.permit}">Florida building permits and permit expediting</a>, <a href="${L.svcHref.code}">code violation removal</a>, <a href="${L.svcHref.dwg}">permit drawings and engineering</a>, and <a href="${L.svcHref.insp}">inspections and final sign-off</a>. Common local cases include ${joinLinks(viol)}. Nearby coverage includes ${joinLinks(nearby)}.</p>`;
+}
+
+function faqVisible(items) {
+  return items.map((f) => `<div class="faqitem"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('');
+}
+
 function page(loc, all, L) {
   const [ts, tl] = L.nav.toggle(loc.slug);
-  const faqHtml = L.faqItems(loc).map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const faqHtml = faqVisible(L.faqItems(loc));
   const handleHtml = L.handleItems(loc).map((i) => `<li>${i}</li>`).join('');
   const stepsHtml = L.steps(loc).map(([n, h, p]) => `<div class="step"><div class="n">${n}</div><h4>${esc(h)}</h4><p>${p}</p></div>`).join('');
   const svcHrefs = [L.svcHref.permit, L.svcHref.code, L.svcHref.dwg, L.svcHref.insp];
@@ -291,6 +336,10 @@ ${hreflang(loc.slug)}
   <div class="navlinks"><a href="${L.nav.s[0]}">${L.nav.s[1]}</a><a href="${L.nav.t[0]}">${L.nav.t[1]}</a><a href="${L.nav.a[0]}">${L.nav.a[1]}</a><a href="${L.nav.c[0]}">${L.nav.c[1]}</a><a href="${ts}" title="${L.code === 'es' ? 'English' : 'Español'}">${tl}</a><a class="navcta" href="tel:${PHONE_TEL}">${PHONE}</a></div>
 </nav>
 
+<div class="wrap crumbwrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">${locationCrumb(loc, L)}</nav>
+</div>
+
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">${L.eyebrow(loc)}</span>
@@ -316,6 +365,7 @@ ${hreflang(loc.slug)}
     <h2 class="sec serif">${L.handleTitle(loc)}</h2>
     <ul class="handle">${handleHtml}</ul>
     <div class="note"><b>${L.noteLabel(loc)}</b> ${esc(L.localNote(loc))}</div>
+    ${locationInCopy(loc, all, L)}
   </div>
 </section>
 
@@ -445,6 +495,9 @@ function hubPage(all, L) {
   <a class="brand" href="${L.nav.brandHref}"><span class="mark">▲</span><b>PALMA</b><span>BUILDING SOLUTIONS</span></a>
   <div class="navlinks"><a href="${L.nav.s[0]}">${L.nav.s[1]}</a><a href="${toolsHref}">${L.nav.t[1]}</a><a href="${L.nav.c[0]}">${L.nav.c[1]}</a><a class="navcta" href="tel:${PHONE_TEL}">${PHONE}</a></div>
 </nav>
+<div class="wrap crumbwrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">${L.code === 'es' ? '<a href="/es">Inicio</a> / <span>Áreas de servicio</span>' : '<a href="/">Home</a> / <span>Service areas</span>'}</nav>
+</div>
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">${L.hubEyebrow}</span>
@@ -500,7 +553,7 @@ function localViolationList(loc, L) {
 // back to the parent city page (link equity); lead form + tool handoff carry
 // parentLocation + citationCode so sales sees "Lead Source Area | Violation".
 // ---------------------------------------------------------------------------
-function violationPage(loc, v, L) {
+function violationPage(loc, v, L, all) {
   const es = L.code === 'es';
   const vd = v[L.code];
   const selfUrl = `https://palma.llc/${es ? 'es/' : ''}violations/${loc.slug}/${v.slug}`;
@@ -524,8 +577,8 @@ function violationPage(loc, v, L) {
 
   // Breadcrumb - the crawlable link back to the city page (link equity).
   const crumb = es
-    ? `<a href="${areasPath}">Áreas de servicio</a> / <a href="${cityPath}">${esc(loc.cityName)}</a> / <span>${esc(vd.label)}</span>`
-    : `<a href="${areasPath}">Service areas</a> / <a href="${cityPath}">${esc(loc.cityName)}</a> / <span>${esc(vd.label)}</span>`;
+    ? `<a href="/es">Inicio</a> / <a href="${areasPath}">Áreas de servicio</a> / <a href="${cityPath}">${esc(loc.cityName)}</a> / <span>${esc(vd.label)}</span>`
+    : `<a href="/">Home</a> / <a href="${areasPath}">Service areas</a> / <a href="${cityPath}">${esc(loc.cityName)}</a> / <span>${esc(vd.label)}</span>`;
 
   const lead = es
     ? `Si tu propiedad en ${esc(loc.cityName)} tiene ${esc(vd.what)}, Palma Building Solutions lo resuelve: extraemos el registro de ${esc(loc.countyName)}, confirmamos el problema exacto y coordinamos ${esc(vd.fix)}, a través de una red de ingenieros y contratistas con licencia independiente en Florida.`
@@ -556,7 +609,17 @@ function violationPage(loc, v, L) {
         : 'No. Palma Building Solutions is a permitting and project-coordination company. The engineering and construction are performed by a vetted network of independently licensed Florida professionals.',
     },
   ];
-  const faqHtml = faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const faqHtml = faqVisible(faq);
+  const nearby = nearbyLocations(all, loc, 4);
+  const nearbyCopy = nearby.map((l) =>
+    `<a href="${locHref(L, l.slug)}">${es ? 'permisos en' : 'building permits in'} ${esc(l.cityName)}</a>`
+  );
+  const relatedSvc = es
+    ? `<a href="${L.svcHref.permit}">permisos y trámites en Florida</a>, <a href="${L.svcHref.code}">resolución de violaciones de código</a>, <a href="${L.svcHref.dwg}">planos e ingeniería</a> e <a href="${L.svcHref.insp}">inspecciones y aprobación final</a>`
+    : `<a href="${L.svcHref.permit}">Florida building permits and permit expediting</a>, <a href="${L.svcHref.code}">code violation removal</a>, <a href="${L.svcHref.dwg}">permit drawings and engineering</a>, and <a href="${L.svcHref.insp}">inspections and final sign-off</a>`;
+  const inCopy = es
+    ? `<p class="lead2 incopy">Este caso en ${esc(loc.cityName)} suele conectarse con ${relatedSvc}. Vuelve a <a href="${cityPath}">permisos y cumplimiento en ${esc(loc.cityName)}, ${esc(loc.countyName)}</a>, o revisa cobertura cercana en ${joinLinks(nearbyCopy).replace(/ and /g, ' y ')}.</p>`
+    : `<p class="lead2 incopy">This ${esc(loc.cityName)} case often overlaps with ${relatedSvc}. Return to <a href="${cityPath}">building permits and compliance in ${esc(loc.cityName)}, ${esc(loc.countyName)}</a>, or review nearby coverage in ${joinLinks(nearbyCopy)}.</p>`;
 
   const ld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'Service', serviceType: `${vd.label} resolution`,
@@ -567,7 +630,7 @@ function violationPage(loc, v, L) {
       { '@type': 'ListItem', position: 1, name: es ? 'Inicio' : 'Home', item: es ? 'https://palma.llc/es' : 'https://palma.llc/' },
       { '@type': 'ListItem', position: 2, name: es ? 'Áreas de servicio' : 'Service areas', item: `https://palma.llc${areasPath}` },
       { '@type': 'ListItem', position: 3, name: loc.cityName, item: `https://palma.llc${cityPath}` },
-      { '@type': 'ListItem', position: 4, name: vd.label },
+      { '@type': 'ListItem', position: 4, name: vd.label, item: selfUrl },
     ] },
   ]);
 
@@ -615,7 +678,7 @@ function violationPage(loc, v, L) {
   <div class="navlinks"><a href="${L.nav.s[0]}">${L.nav.s[1]}</a><a href="${areasPath}">${es ? 'Áreas' : 'Areas'}</a><a href="#estimate">${L.nav.c[1]}</a><a href="${toggleHref}" title="${es ? 'English' : 'Español'}">${toggleLabel}</a><a class="navcta" href="tel:${PHONE_TEL}">${PHONE}</a></div>
 </nav>
 
-<div class="wrap" style="padding-top:18px">
+<div class="wrap crumbwrap">
   <nav class="breadcrumb" aria-label="Breadcrumb">${crumb}</nav>
 </div>
 
@@ -643,6 +706,7 @@ function violationPage(loc, v, L) {
   <div class="wrap">
     <h2 class="sec serif">${howTitle}</h2>
     ${ahjParas(loc, L) || `<p class="lead2" style="max-width:760px">${howBody}</p>`}
+    ${inCopy}
     <ul class="handle">${L.handleItems(loc).map((i) => `<li>${i}</li>`).join('')}</ul>
   </div>
 </section>
@@ -799,7 +863,7 @@ for (const code of ['en', 'es']) {
     const locDir = resolve(vBaseDir, loc.slug);
     if (!existsSync(locDir)) mkdirSync(locDir, { recursive: true });
     for (const v of VIOLATIONS) {
-      const html = violationPage(loc, v, L);
+      const html = violationPage(loc, v, L, locations);
       const leak = html.match(/\{\{[^}]+\}\}/);
       if (leak) { console.error(`LEAK ${code}/${loc.slug}/${v.slug}: ${leak[0]}`); process.exit(1); }
       writeFileSync(resolve(locDir, `${v.slug}.html`), html);
