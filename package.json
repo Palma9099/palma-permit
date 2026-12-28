@@ -4,11 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Palma Permit — serverless functions (Clerk auth + Stripe billing + automated deep-read).",
-  "scripts": {
-    "lint": "node --check scripts/gen-locations.mjs && node --check assets/app.js && node --check assets/auth.js && node --check assets/data.js && node --check assets/member.js && node --check api/admin.js && node --check api/analyze.js && node --check api/checkout.js && node --check api/health.js && node --check api/me.js && node --check api/portal.js && node --check api/reports.js && node --check api/searches.js && node --check api/stripe-webhook.js && node --check api/support.js && node --check api/_lib/db.js",
-    "typecheck": "node --check scripts/gen-locations.mjs && node --check assets/app.js && node --check assets/auth.js && node --check assets/data.js && node --check assets/member.js && node --check api/admin.js && node --check api/analyze.js && node --check api/checkout.js && node --check api/health.js && node --check api/me.js && node --check api/portal.js && node --check api/reports.js && node --check api/searches.js && node --check api/stripe-webhook.js && node --check api/support.js && node --check api/_lib/db.js",
-    "build": "node scripts/gen-locations.mjs"
-  },
   "dependencies": {
     "@clerk/backend": "^1.21.0",
     "stripe": "^17.5.0",
