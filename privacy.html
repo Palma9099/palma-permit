@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy | Palma Permit</title>
-<meta name="description" content="Privacy policy for Palma Permit.">
-<meta name="robots" content="noindex">
+<title>Privacy Policy | Palma Building Solutions</title>
+<meta name="description" content="Privacy policy for Palma Building Solutions and Palma Permit at palma.llc, including account data, lead forms, Google Analytics, Stripe billing, and document analysis.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://palma.llc/privacy">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,29 +19,45 @@
     <div class="wrap" style="max-width:780px">
       <span class="eyebrow">Legal</span>
       <h1 style="font-size:clamp(2rem,4vw,3rem)">Privacy Policy</h1>
-      <p class="muted">Last updated: June 2026</p>
-
-      <div class="card pad-lg" style="margin-top:18px;border-left:3px solid var(--warn)">
-        <p class="muted" style="margin:0"><strong>Template notice:</strong> This is a starting-point template, not legal advice. Review and finalize it with your attorney (and align it with your hosting/processor agreements) before publishing.</p>
-      </div>
+      <p class="muted">Last updated: December 2026</p>
+      <p class="muted">This policy describes how Palma Building Solutions ("Palma," "we," "us") collects, uses, and shares information when you use palma.llc, including the Palma Permit tools.</p>
 
       <h3 style="margin-top:28px">What we collect</h3>
-      <p class="muted">Free checklist-mode checks run entirely in your browser, no documents are uploaded. For automated deep-reads, the files you upload are processed only to generate your readiness report. We also collect basic account information (name, email, organization) and standard usage analytics.</p>
+      <p class="muted">We collect information you submit, information created when you use an account or paid plan, and usage data from Google Analytics.</p>
+      <p class="muted"><strong>Lead and contact forms.</strong> Estimate requests and contact forms collect the details you enter, which may include your name, phone number, email address, property address, project type, and message. We store those submissions and use them to respond to you. If email notification is enabled, a copy of the lead is also sent to our office inbox.</p>
+      <p class="muted"><strong>Account data.</strong> If you create an account, our authentication provider (Clerk) processes your name, email address, and sign-in credentials. We store a matching account record with your Clerk user ID, email, name, role, plan, and Stripe customer ID when billing is active.</p>
+      <p class="muted"><strong>Property searches and reports.</strong> Signed-in searches can store the property address, city, project type, and related report status so you can review them later in your account.</p>
+      <p class="muted"><strong>Permit package analysis.</strong> Free checklist checks run in your browser. No documents are uploaded for those checks. For an automated deep-read, you choose files on your device. The browser extracts text from those files (PDF text extraction uses the first 15 pages). We send the extracted text, file names, selected city, permit type, and required-document list to our server, which forwards that analysis request to Anthropic. The original uploaded files are not stored on our servers, and we do not keep a project-history copy of those files.</p>
+      <p class="muted"><strong>Billing.</strong> Paid plans are processed by Stripe. Stripe collects payment card and billing details on its checkout and customer portal pages. We do not store full card numbers. We receive and store Stripe customer, subscription, and payment identifiers, plan, status, amount, and related billing events so we can grant access and keep your subscription current.</p>
+      <p class="muted"><strong>Google Analytics.</strong> We use Google Analytics 4 (measurement ID <code>G-D1NHS1GBDL</code>) on palma.llc pages. Google Analytics collects standard usage information such as pages viewed, approximate location derived from IP address, device and browser type, referring pages, and events such as phone-link clicks and successful lead-form submissions. Google processes this data under its own terms and privacy policy.</p>
 
       <h3>How we use it</h3>
-      <p class="muted">To provide and improve the service, generate your reports, support your account, and communicate about your plan. We do not sell your data or your uploaded documents.</p>
+      <p class="muted">We use this information to provide and improve the service, respond to estimate and support requests, generate readiness reports, operate accounts and subscriptions, process billing through Stripe, measure site usage, and communicate about your plan or project. We do not sell your personal information or the contents of documents you analyze.</p>
 
-      <h3>Document handling &amp; security</h3>
-      <p class="muted">Uploaded files are processed to produce your report and are retained only as needed for your project history. You can delete uploaded files from your project history at any time. We use encryption in transit and at rest and operate on SOC 2-aligned infrastructure.</p>
+      <h3>Document handling and security</h3>
+      <p class="muted">Uploaded files stay in your browser. Only extracted text and related request details leave the browser for automated deep-reads, and that text is sent to Anthropic to produce the readiness result. Because we do not store the uploaded files, there is no server-side file library to delete from project history. You can clear the selected files in the analyzer at any time. We transmit data over HTTPS. Account, form, search, and billing records are retained as needed to operate the service, meet legal obligations, and resolve disputes.</p>
 
       <h3>Third parties</h3>
-      <p class="muted">We use reputable infrastructure and processing providers under data-processing agreements. Enterprise customers can request a current sub-processor list and a DPA.</p>
+      <p class="muted">We use service providers to run palma.llc, including:</p>
+      <ul class="muted" style="margin:0 0 1em;padding-left:1.2em">
+        <li>Google Analytics, for website usage measurement (<code>G-D1NHS1GBDL</code>)</li>
+        <li>Clerk, for account sign-in and session management</li>
+        <li>Stripe, for checkout, subscription billing, invoices, and the customer billing portal</li>
+        <li>Anthropic, for automated deep-read analysis of extracted document text</li>
+        <li>Neon, for application database storage</li>
+        <li>Vercel, for website and API hosting</li>
+        <li>Resend, when lead-notification email is enabled</li>
+      </ul>
+      <p class="muted">These providers process information only as needed to perform their services for us. Stripe's billing portal is hosted by Stripe; when you manage a subscription, update a card, download invoices, or cancel, you interact with Stripe's portal under Stripe's privacy terms.</p>
+
+      <h3>Cookies and similar technologies</h3>
+      <p class="muted">Google Analytics and Clerk use cookies or similar technologies to measure usage and keep you signed in. You can control cookies through your browser settings. Blocking cookies may affect analytics or account sign-in.</p>
 
       <h3>Your choices</h3>
-      <p class="muted">You may request access to, correction of, or deletion of your data at any time by contacting us.</p>
+      <p class="muted">You may request access to, correction of, or deletion of personal information we hold by contacting us. You can manage or cancel a paid plan from the Stripe billing portal after signing in. You can also stop using the site, clear local browser data, and opt out of Google Analytics using Google's available browser tools.</p>
 
       <h3>Contact</h3>
-      <p class="muted">Privacy questions or data requests: <a class="accent" href="mailto:sales@palma.llc">sales@palma.llc</a>.</p>
+      <p class="muted">Privacy questions or data requests: <a class="accent" href="mailto:office@palma.llc">office@palma.llc</a> or <a class="accent" href="mailto:sales@palma.llc">sales@palma.llc</a>. You can also call <a class="accent" href="tel:+13053930690">305-393-0690</a>.</p>
     </div>
   </section>
 </main>
