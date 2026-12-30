@@ -91,10 +91,10 @@ const VIOLATIONS = [
     slug: 'code-violations-liens',
     en: { label: 'Code Violations & Liens', tag: 'CODE VIOLATIONS',
       what: 'code-enforcement cases and liens for unpermitted work or property-maintenance issues, often with daily fines accruing',
-      fix: 'mapping the corrections, handling after-the-fact permitting through licensed pros, and pursuing case closure and fine mitigation with the jurisdiction' },
+      fix: 'mapping the corrections, coordinating after-the-fact permit applications through licensed pros, and preparing the closeout submittals for the jurisdiction' },
     es: { label: 'Violaciones de Código y Gravámenes', tag: 'VIOLACIONES DE CÓDIGO',
       what: 'casos de cumplimiento de código y gravámenes por trabajo sin permiso o problemas de mantenimiento, a menudo con multas diarias',
-      fix: 'trazar las correcciones, gestionar los permisos posteriores al hecho con profesionales con licencia, y buscar el cierre del caso y la mitigación de multas con la jurisdicción' },
+      fix: 'trazar las correcciones, coordinar las solicitudes de permisos posteriores al hecho con profesionales con licencia, y preparar los documentos de cierre para la jurisdicción' },
   },
 ];
 
@@ -127,7 +127,7 @@ function pack(langCode) {
       ? `Cierra permisos vencidos y resuelve violaciones de código en ${l.cityName} y ${l.countyName}. Palma te conecta con socios locales de ingeniería y construcción con licencia. Presupuesto gratis: ${PHONE}.`
       : l.metaDescription),
     ogTitle: (l) => (es
-      ? `Resuelve permisos de construcción y violaciones de código en ${l.cityName}`
+      ? `Permisos de construcción y violaciones de código en ${l.cityName}`
       : l.heroTitle),
     // hero
     eyebrow: (l) => `● ${esc(l.countyName)} · ${esc(es ? (REGION_ES[l.region] || l.region) : l.region)}`,
@@ -135,21 +135,21 @@ function pack(langCode) {
       ? `Permisos y cumplimiento en<br><i>${esc(l.cityName)} y ${esc(l.countyName)}.</i>`
       : `Navigating Permits &amp; Compliance in<br><i>${esc(l.cityName)} and ${esc(l.countyName)}.</i>`),
     heroLead: (l) => (es
-      ? `Resuelve permisos de construcción y violaciones de código en ${esc(l.cityName)}. Palma Building Solutions es tu único punto de contacto para permisos, cierre de permisos vencidos y resolución de violaciones de código en ${esc(l.cityName)} y ${esc(l.countyName)}, te emparejamos con una red de ingenieros y contratistas con licencia independiente en Florida, desde la primera llamada hasta un permiso cerrado y en regla.`
-      : `${esc(l.heroTitle)}. Palma Building Solutions is your single point of contact for permits, expired-permit closeouts, and code-violation resolution across ${esc(l.cityName)} and ${esc(l.countyName)}, pairing you with a vetted network of independently licensed Florida engineers and contractors from the first call to a closed, compliant permit.`),
+      ? `Permisos de construcción y violaciones de código en ${esc(l.cityName)}. Palma Building Solutions es tu único punto de contacto para permisos, cierre de permisos vencidos y resolución de violaciones de código en ${esc(l.cityName)} y ${esc(l.countyName)}, te emparejamos con una red de ingenieros y contratistas con licencia en Florida, desde la primera llamada hasta un permiso cerrado y en regla.`
+      : `${esc(l.heroTitle)}. Palma Building Solutions is your single point of contact for permits, expired-permit closeouts, and code-violation resolution across ${esc(l.cityName)} and ${esc(l.countyName)}, pairing you with a vetted network of Florida-licensed engineers and contractors from the first call to a closed, compliant permit.`),
     btnEstimate: es ? 'Presupuesto gratis' : 'Get a free estimate',
     btnCall: es ? `Llama al ${PHONE}` : `Call ${PHONE}`,
     // tool card
     toolLab: es ? 'Consulta gratis de permisos y violaciones' : 'Free permit & violation check',
     toolHead: (l) => (es ? `Mira qué hay registrado para tu propiedad en ${esc(l.cityName)}.` : `See what's on record for your ${esc(l.cityName)} property.`),
     toolPara: (l) => (es
-      ? `Ingresa la dirección. Nuestra herramienta gratuita extrae los registros de propiedad y permisos de ${esc(l.countyName)} y detecta trabajo sin permiso en segundos, y luego trazamos el camino exacto para resolverlo.`
-      : `Enter the address. Our free tool pulls ${esc(l.countyName)} property and permit records and flags unpermitted work in seconds, then we map the exact path to clear it.`),
+      ? `Ingresa la dirección. Nuestra herramienta gratuita extrae los registros de propiedad y permisos de ${esc(l.countyName)} y detecta trabajo sin permiso en segundos, y luego trazamos los siguientes pasos para ponerlo en regla.`
+      : `Enter the address. Our free tool pulls ${esc(l.countyName)} property and permit records and flags unpermitted work in seconds, then we map the next steps to bring it into compliance.`),
     toolPlaceholder: (l) => (es ? `Ingresa una dirección o folio en ${l.cityName}` : `Enter ${article(l.cityName)} ${l.cityName} property address or folio…`),
     toolBtn: es ? 'Consultar propiedad' : 'Check this property',
     toolFine: es ? `Búsqueda en vivo de registros del condado. Sin registro. O llama al <a href="tel:${PHONE_TEL}" style="color:#e8915f">${PHONE}</a> y la hacemos contigo.` : `Live county-records search. No login. Or call <a href="tel:${PHONE_TEL}" style="color:#e8915f">${PHONE}</a> and we'll run it with you.`,
     // sections
-    handleTitle: (l) => (es ? `Qué gestionamos en <i>${esc(l.cityName)}</i>` : `What we handle in <i>${esc(l.cityName)}</i>`),
+    handleTitle: (l) => (es ? `Qué coordinamos en <i>${esc(l.cityName)}</i>` : `What we coordinate in <i>${esc(l.cityName)}</i>`),
     handleItems: (l) => (es
       ? [`Extraer el registro de permisos y código de ${esc(l.countyName)} de tu propiedad`, `Cerrar permisos abiertos y vencidos que dejaron dueños o contratistas anteriores`, `Trazar las correcciones que requiere una violación de código y coordinar el arreglo`, `Preparar y sellar planos con socios de ingeniería con licencia`, `Coordinar inspecciones y cerrar formalmente el caso`]
       : [`Pull the ${esc(l.countyName)} permit and code record for your property`, `Close open and expired permits left behind by prior owners or contractors`, `Map the corrections a code violation requires and coordinate the fix`, `Prepare and seal drawings through licensed engineering partners`, `Coordinate inspections and get the case formally closed`]),
@@ -180,22 +180,22 @@ function pack(langCode) {
     },
     otherLinkText: (l) => (es ? `Permisos y cumplimiento en ${esc(l.cityName)} (${esc(countyShort(l.countyName))})` : `Permits &amp; compliance in ${esc(l.cityName)} (${esc(countyShort(l.countyName))})`),
     footer: es
-      ? `Palma Building Solutions · Permisos y cumplimiento en los 67 condados de Florida · <a href="tel:${PHONE_TEL}">${PHONE}</a> · <a href="mailto:office@palma.llc">office@palma.llc</a><br>\n    © Palma Building Solutions, una empresa de permisos y coordinación de proyectos. Los servicios de ingeniería y construcción los provee una red de profesionales con licencia independiente en Florida. Palma Building Solutions no es una firma de ingeniería ni de construcción.`
-      : `Palma Building Solutions · Permitting and compliance across all 67 Florida counties · <a href="tel:${PHONE_TEL}">${PHONE}</a> · <a href="mailto:office@palma.llc">office@palma.llc</a><br>\n    © Palma Building Solutions, a permitting and project-coordination company. Engineering and construction services are provided by a network of independently licensed Florida professionals. Palma Building Solutions is not an engineering or contracting firm.`,
+      ? `Palma Building Solutions, LLC · 5409 Overseas Highway #2258, Marathon, FL 33050 · Permisos y cumplimiento en los 67 condados de Florida · <a href="tel:${PHONE_TEL}">(305) 393-0690</a> · <a href="mailto:office@palma.llc">office@palma.llc</a><br>\n    © Palma Building Solutions, LLC, una empresa de permisos y coordinación de proyectos. La ingeniería y la construcción las realizan profesionales con licencia en Florida de nuestra red. Algunas empresas de la red están afiliadas a Palma por propiedad común o familia. Palma Building Solutions no es un contratista ni una firma de ingeniería y no está afiliada a ninguna ciudad ni condado.`
+      : `Palma Building Solutions, LLC · 5409 Overseas Highway #2258, Marathon, FL 33050 · Permitting and compliance across all 67 Florida counties · <a href="tel:${PHONE_TEL}">(305) 393-0690</a> · <a href="mailto:office@palma.llc">office@palma.llc</a><br>\n    © Palma Building Solutions, LLC, a permitting and project-coordination company. Engineering and construction are performed by Florida-licensed professionals in our network. Some network companies are affiliated with Palma through common ownership or family. Palma Building Solutions is not a contractor or engineering firm and is not affiliated with any city or county.`,
     // JSON-LD
     ldDesc: (l) => (es ? `Concierge de permisos y cumplimiento de Florida en ${l.cityName} y ${l.countyName}.` : `Florida's permitting and compliance concierge in ${l.cityName} and ${l.countyName}.`),
     breadcrumbHome: es ? ['Inicio', 'https://palma.llc/es'] : ['Home', 'https://palma.llc/'],
     breadcrumbAreas: es ? ['Áreas de servicio', 'https://palma.llc/es/locations'] : ['Service areas', 'https://palma.llc/locations'],
     faqItems: (l) => (es
       ? [
-          { q: `¿Palma gestiona permisos y violaciones de código en ${l.cityName}?`, a: `Sí. Palma coordina el trabajo de permisos y cumplimiento en ${l.cityName} y ${l.countyName}, y te conecta con ingenieros y contratistas con licencia independiente en Florida que realizan el trabajo.` },
+          { q: `¿Palma gestiona permisos y violaciones de código en ${l.cityName}?`, a: `Sí. Palma coordina el trabajo de permisos y cumplimiento en ${l.cityName} y ${l.countyName}, y te conecta con ingenieros y contratistas con licencia en Florida que realizan el trabajo.` },
           { q: `¿Qué departamento de construcción atiende ${l.cityName}?`, a: `La mayoría del trabajo en ${l.countyName} se tramita a través de ${l.buildingDeptName}, aunque las ciudades incorporadas suelen emitir permisos en sus propios portales. Confirmamos qué autoridad tiene tu registro antes de hacer cualquier otra cosa.` },
-          { q: `¿Palma es un contratista o ingeniero?`, a: `No. Palma Building Solutions es una empresa de permisos y coordinación de proyectos. La ingeniería y la construcción las realiza una red de profesionales con licencia independiente en Florida.` },
+          { q: `¿Palma es un contratista o ingeniero?`, a: `No. Palma Building Solutions es una empresa de permisos y coordinación de proyectos. La ingeniería y la construcción las realiza una red de profesionales con licencia en Florida.` },
         ]
       : [
-          { q: `Does Palma handle permits and code violations in ${l.cityName}?`, a: `Yes. Palma coordinates permitting and compliance work throughout ${l.cityName} and ${l.countyName}, and connects you with independently licensed Florida engineers and contractors who perform the work.` },
+          { q: `Does Palma handle permits and code violations in ${l.cityName}?`, a: `Yes. Palma coordinates permitting and compliance work throughout ${l.cityName} and ${l.countyName}, and connects you with Florida-licensed engineers and contractors who perform the work.` },
           { q: `Which building department handles ${l.cityName}?`, a: `Most ${l.countyName} work runs through the ${l.buildingDeptName}, though incorporated cities often permit on their own portals. We confirm which authority holds your record before doing anything else.` },
-          { q: `Is Palma a contractor or engineer?`, a: `No. Palma Building Solutions is a permitting and project-coordination company. The engineering and construction are performed by a vetted network of independently licensed Florida professionals.` },
+          { q: `Is Palma a contractor or engineer?`, a: `No. Palma Building Solutions is a permitting and project-coordination company. The engineering and construction are performed by a vetted network of Florida-licensed professionals.` },
         ]),
     hubTitle: es ? 'Áreas de servicio en Florida | Palma Building Solutions' : 'Florida Service Areas | Palma Building Solutions',
     hubDesc: es ? `Palma Building Solutions gestiona permisos, cierre de permisos vencidos y resolución de violaciones de código en las principales metrópolis de Florida, Orlando, Tampa, Jacksonville y más. Presupuesto gratis: ${PHONE}.` : `Palma Building Solutions handles permits, expired-permit closeouts, and code-violation resolution across Florida's major metros, Orlando, Tampa, Jacksonville, and more. Free estimate: ${PHONE}.`,
@@ -533,8 +533,8 @@ function localViolationList(loc, L) {
     ? `Violaciones de código y citaciones comunes en <i>${esc(loc.cityName)}</i>`
     : `Common Code Violations &amp; Citations in <i>${esc(loc.cityName)}</i>`;
   const sub = es
-    ? `Los problemas que resolvemos con más frecuencia para propietarios en ${esc(loc.countyName)}.`
-    : `The issues we resolve most often for ${esc(loc.countyName)} property owners.`;
+    ? `Los problemas que coordinamos con más frecuencia para propietarios en ${esc(loc.countyName)}.`
+    : `The issues we coordinate most often for ${esc(loc.countyName)} property owners.`;
   const links = VIOLATIONS
     .map((v) => `<a href="${base}/${loc.slug}/${v.slug}">${esc(v[L.code].label)} ${es ? 'en' : 'in'} ${esc(loc.cityName)} →</a>`)
     .join('');
@@ -581,15 +581,15 @@ function violationPage(loc, v, L, all) {
     : `<a href="/">Home</a> / <a href="${areasPath}">Service areas</a> / <a href="${cityPath}">${esc(loc.cityName)}</a> / <span>${esc(vd.label)}</span>`;
 
   const lead = es
-    ? `Si tu propiedad en ${esc(loc.cityName)} tiene ${esc(vd.what)}, Palma Building Solutions lo resuelve: extraemos el registro de ${esc(loc.countyName)}, confirmamos el problema exacto y coordinamos ${esc(vd.fix)}, a través de una red de ingenieros y contratistas con licencia independiente en Florida.`
-    : `If your ${esc(loc.cityName)} property has ${esc(vd.what)}, Palma Building Solutions resolves it: we pull the ${esc(loc.countyName)} record, confirm exactly what you're dealing with, and coordinate ${esc(vd.fix)}, through a network of independently licensed Florida engineers and contractors.`;
+    ? `Si tu propiedad en ${esc(loc.cityName)} tiene ${esc(vd.what)}, Palma Building Solutions ayuda a coordinar la solución: extraemos el registro de ${esc(loc.countyName)}, confirmamos el problema exacto y coordinamos ${esc(vd.fix)}, a través de una red de ingenieros y contratistas con licencia en Florida.`
+    : `If your ${esc(loc.cityName)} property has ${esc(vd.what)}, Palma Building Solutions helps coordinate the fix: we pull the ${esc(loc.countyName)} record, confirm exactly what you're dealing with, and coordinate ${esc(vd.fix)}, through a network of Florida-licensed engineers and contractors.`;
 
-  const howTitle = es ? `Cómo Palma resuelve <i>${esc(vd.label.toLowerCase())}</i> en ${esc(loc.cityName)}` : `How Palma resolves <i>${esc(vd.label.toLowerCase())}</i> in ${esc(loc.cityName)}`;
+  const howTitle = es ? `Cómo Palma coordina <i>${esc(vd.label.toLowerCase())}</i> en ${esc(loc.cityName)}` : `How Palma coordinates <i>${esc(vd.label.toLowerCase())}</i> in ${esc(loc.cityName)}`;
   const howBody = es
     ? `La mayoría del trabajo en ${esc(loc.countyName)} se tramita a través de ${esc(loc.buildingDeptName)}, aunque las ciudades incorporadas suelen usar sus propios portales. ${esc(L.localNote(loc))}`
     : `Most ${esc(loc.countyName)} work runs through the ${esc(loc.buildingDeptName)}, though incorporated cities often permit on their own portals. ${esc(L.localNote(loc))}`;
 
-  const siblingTitle = es ? `Otros problemas que resolvemos en <i>${esc(loc.cityName)}</i>` : `Other issues we resolve in <i>${esc(loc.cityName)}</i>`;
+  const siblingTitle = es ? `Otros problemas que coordinamos en <i>${esc(loc.cityName)}</i>` : `Other issues we coordinate in <i>${esc(loc.cityName)}</i>`;
   const siblings = VIOLATIONS.filter((x) => x.slug !== v.slug)
     .map((x) => `<a href="${vBase}/${loc.slug}/${x.slug}">${esc(x[L.code].label)} ${es ? 'en' : 'in'} ${esc(loc.cityName)} →</a>`)
     .join('');
@@ -605,8 +605,8 @@ function violationPage(loc, v, L, all) {
     {
       q: es ? '¿Palma es un contratista o ingeniero?' : 'Is Palma a contractor or engineer?',
       a: es
-        ? 'No. Palma Building Solutions es una empresa de permisos y coordinación de proyectos. La ingeniería y la construcción las realiza una red de profesionales con licencia independiente en Florida.'
-        : 'No. Palma Building Solutions is a permitting and project-coordination company. The engineering and construction are performed by a vetted network of independently licensed Florida professionals.',
+        ? 'No. Palma Building Solutions es una empresa de permisos y coordinación de proyectos. La ingeniería y la construcción las realiza una red de profesionales con licencia en Florida.'
+        : 'No. Palma Building Solutions is a permitting and project-coordination company. The engineering and construction are performed by a vetted network of Florida-licensed professionals.',
     },
   ];
   const faqHtml = faqVisible(faq);
@@ -721,7 +721,7 @@ ${codeAndNews(loc, L)}
 <section class="block" id="estimate">
   <div class="wrap">
     <span class="eyebrow">${L.estimateEyebrow}</span>
-    <h2 class="sec serif">${es ? `Resuelve esto en <i>${esc(loc.cityName)}</i>` : `Resolve this in <i>${esc(loc.cityName)}</i>`}</h2>
+    <h2 class="sec serif">${es ? `Empieza tu proyecto en <i>${esc(loc.cityName)}</i>` : `Start your <i>${esc(loc.cityName)}</i>`}</h2>
     <p class="lead">${L.estimateLead}</p>
     <form class="lf" id="leadform" novalidate>
       <div class="two"><input id="lf-name" placeholder="${esc(L.form.name)}" autocomplete="name"><input id="lf-phone" type="tel" placeholder="${esc(L.form.phone)}" autocomplete="tel"></div>

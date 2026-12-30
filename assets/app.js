@@ -61,6 +61,8 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Palma Permit · palma.llc · Serving Florida</span>
+        <span>Palma Building Solutions, LLC · 5409 Overseas Highway #2258, Marathon, FL 33050 · (305) 393-0690 · office@palma.llc</span>
+        <span>Palma Building Solutions is not a contractor or engineering firm and is not affiliated with any city or county.</span>
         <span>🔒 SOC 2 Type II Certified Infrastructure · Enterprise-grade data encryption</span>
       </div>
     </div></footer>`;
